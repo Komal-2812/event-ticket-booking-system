@@ -638,3 +638,140 @@ def test_admin_can_delete_event(client, admin_token):
 
     assert response.status_code == 204
 
+def test_admin_can_add_seats_to_event(client, admin_token):
+    # Create an event with 20 seats.
+    event_response = client.post(
+        "/api/events",
+        json={
+            "event_code": "ADDSEATS001",
+            "name": "Seat Addition Test",
+            "category": "Music",
+            "venue": "Ahmedabad",
+            "start_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10)
+            ).isoformat(),
+            "end_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10, hours=3)
+            ).isoformat(),
+            "ticket_price": "500.00",
+            "total_seats": 20,
+        },
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    event_id = event_response.json()["id"]
+
+    # Admin adds 5 seats.
+    response = client.post(
+        f"/api/events/{event_id}/add-seats",
+        json={"seats": 5},
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    assert response.status_code == 200
+
+    # Verify both total and available seats increased.
+    updated_event = client.get("/api/events").json()[0]
+
+    assert updated_event["total_seats"] == 25
+    assert updated_event["available_seats"] == 25
+
+def test_customer_cannot_add_seats_to_event(
+    client, admin_token, customer_token
+):
+    # Admin creates an event.
+    event_response = client.post(
+        "/api/events",
+        json={
+            "event_code": "ADDSEATS002",
+            "name": "Customer Access Test",
+            "category": "Music",
+            "venue": "Ahmedabad",
+            "start_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10)
+            ).isoformat(),
+            "end_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10, hours=3)
+            ).isoformat(),
+            "ticket_price": "500.00",
+            "total_seats": 20,
+        },
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    event_id = event_response.json()["id"]
+
+    # Customer attempts to add seats.
+    response = client.post(
+        f"/api/events/{event_id}/add-seats",
+        json={"seats": 5},
+        headers={"Authorization": f"Bearer {customer_token}"},
+    )
+
+    assert response.status_code == 403
+
+    # Verify seat counts remain unchanged.
+    updated_event = client.get("/api/events").json()[0]
+    assert updated_event["total_seats"] == 20
+    assert updated_event["available_seats"] == 20
+
+def test_admin_cannot_add_zero_seats(client, admin_token):
+    event_response = client.post(
+        "/api/events",
+        json={
+            "event_code": "ADDSEATS003",
+            "name": "Invalid Seats Test",
+            "category": "Music",
+            "venue": "Ahmedabad",
+            "start_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10)
+            ).isoformat(),
+            "end_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10, hours=3)
+            ).isoformat(),
+            "ticket_price": "500.00",
+            "total_seats": 20,
+        },
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    event_id = event_response.json()["id"]
+
+    response = client.post(
+        f"/api/events/{event_id}/add-seats",
+        json={"seats": 0},
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    assert response.status_code == 422
+
+def test_admin_cannot_add_negative_seats(client, admin_token):
+    event_response = client.post(
+        "/api/events",
+        json={
+            "event_code": "ADDSEATS004",
+            "name": "Negative Seats Test",
+            "category": "Music",
+            "venue": "Ahmedabad",
+            "start_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10)
+            ).isoformat(),
+            "end_date_time": (
+                datetime.now(timezone.utc) + timedelta(days=10, hours=3)
+            ).isoformat(),
+            "ticket_price": "500.00",
+            "total_seats": 20,
+        },
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    event_id = event_response.json()["id"]
+
+    response = client.post(
+        f"/api/events/{event_id}/add-seats",
+        json={"seats": -5},
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    assert response.status_code == 422
+

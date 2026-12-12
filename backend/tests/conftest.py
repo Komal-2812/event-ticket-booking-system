@@ -12,6 +12,7 @@ from app.database.dependencies import get_db
 from app.models.base import Base
 from app.models.user import User
 from app.models.event import Event
+from app.models.booking import Booking
 
 from app.core.security import hash_password
 from app.core.token import create_access_token

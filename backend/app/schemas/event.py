@@ -66,3 +66,6 @@ class EventResponse(BaseModel):
     created_by: UUID
 
     model_config = ConfigDict(from_attributes=True)
+
+class AddSeatsRequest(BaseModel):
+    seats: int = Field(ge=1)
