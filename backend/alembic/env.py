@@ -6,6 +6,8 @@ from alembic import context
 from app.database.session import engine
 from app.models.base import Base
 from app.models import User
+from app.models.user import User
+from app.models.event import Event
 
 
 config = context.config
