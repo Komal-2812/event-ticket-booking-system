@@ -12,6 +12,7 @@ DATABASE_URL = URL.create(
     host=settings.POSTGRES_HOST,
     port=settings.POSTGRES_PORT,
     database=settings.POSTGRES_DB,
+    query={"sslmode": "require"},
 )
 
 engine = create_engine(

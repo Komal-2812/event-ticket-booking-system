@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.auth import router as auth_router
@@ -22,9 +23,19 @@ app.include_router(auth_router)
 app.include_router(events_router)
 app.include_router(bookings_router)
 
+
+@app.get("/")
+def root():
+    return {
+        "message": "Event Ticket Booking System API",
+        "status": "running",
+        "docs": "/docs"
+    }
+
+
 @app.get("/api/health")
 def health_check():
-    return{
+    return {
         "status": "healthy",
         "message": "Event Ticket Booking API is running",
     }
