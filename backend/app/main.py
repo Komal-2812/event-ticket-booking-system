@@ -13,7 +13,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    aallow_origins=[
+    "http://localhost:5173",
+    "https://event-ticket-booking-system-ten-hazel.vercel.app",  # no slash at the end 
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
