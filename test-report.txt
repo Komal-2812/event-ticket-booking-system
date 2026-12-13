@@ -1,0 +1,72 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\91743\Desktop\event-ticket-booking\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\91743\Desktop\event-ticket-booking\backend
+plugins: anyio-4.16.0
+collecting ... collected 57 items
+
+tests/test_auth.py::test_register_user_successfully PASSED               [  1%]
+tests/test_auth.py::test_register_user_with_existing_email PASSED        [  3%]
+tests/test_auth.py::test_login_successfully PASSED                       [  5%]
+tests/test_auth.py::test_login_with_wrong_password PASSED                [  7%]
+tests/test_auth.py::test_login_with_unknown_email PASSED                 [  8%]
+tests/test_authorization.py::test_customer_is_not_admin PASSED           [ 10%]
+tests/test_authorization.py::test_admin_is_authorized PASSED             [ 12%]
+tests/test_booking_model.py::test_booking_table_name PASSED              [ 14%]
+tests/test_booking_model.py::test_booking_has_required_columns PASSED    [ 15%]
+tests/test_booking_model.py::test_booking_has_user_and_event_foreign_keys PASSED [ 17%]
+tests/test_bookings.py::test_customer_can_book_tickets PASSED            [ 19%]
+tests/test_bookings.py::test_customer_cannot_book_more_tickets_than_available PASSED [ 21%]
+tests/test_bookings.py::test_customer_cannot_book_zero_tickets PASSED    [ 22%]
+tests/test_bookings.py::test_customer_cannot_book_negative_tickets PASSED [ 24%]
+tests/test_bookings.py::test_unauthenticated_user_cannot_book_tickets PASSED [ 26%]
+tests/test_bookings.py::test_customer_cannot_book_past_event PASSED      [ 28%]
+tests/test_bookings.py::test_customer_cannot_book_nonexistent_event PASSED [ 29%]
+tests/test_bookings.py::test_customer_can_view_own_bookings PASSED       [ 31%]
+tests/test_bookings.py::test_customer_cannot_view_other_users_bookings PASSED [ 33%]
+tests/test_bookings.py::test_customer_can_cancel_own_booking PASSED      [ 35%]
+tests/test_bookings.py::test_customer_cannot_cancel_another_users_booking PASSED [ 36%]
+tests/test_bookings.py::test_customer_cannot_cancel_booking_twice PASSED [ 38%]
+tests/test_bookings.py::test_customer_cannot_cancel_booking_after_event_starts PASSED [ 40%]
+tests/test_event_model.py::test_event_model_uses_events_table PASSED     [ 42%]
+tests/test_event_model.py::test_event_model_has_required_columns PASSED  [ 43%]
+tests/test_event_model.py::test_event_code_is_unique PASSED              [ 45%]
+tests/test_events.py::test_admin_can_create_event PASSED                 [ 47%]
+tests/test_events.py::test_customer_cannot_create_event PASSED           [ 49%]
+tests/test_events.py::test_unauthenticated_user_cannot_create_event PASSED [ 50%]
+tests/test_events.py::test_event_with_invalid_ticket_price_is_rejected PASSED [ 52%]
+tests/test_events.py::test_admin_cannot_create_event_with_duplicate_event_code PASSED [ 54%]
+tests/test_events.py::test_anyone_can_view_upcoming_events PASSED        [ 56%]
+tests/test_events.py::test_upcoming_events_are_sorted_by_start_time PASSED [ 57%]
+tests/test_events.py::test_search_events_by_name PASSED                  [ 59%]
+tests/test_events.py::test_search_events_by_venue PASSED                 [ 61%]
+tests/test_events.py::test_search_events_by_category PASSED              [ 63%]
+tests/test_events.py::test_search_events_by_date_range PASSED            [ 64%]
+tests/test_events.py::test_search_events_by_price_range PASSED           [ 66%]
+tests/test_events.py::test_admin_can_update_event PASSED                 [ 68%]
+tests/test_events.py::test_customer_cannot_update_event PASSED           [ 70%]
+tests/test_events.py::test_unauthenticated_user_cannot_update_event PASSED [ 71%]
+tests/test_events.py::test_admin_cannot_update_nonexistent_event PASSED  [ 73%]
+tests/test_events.py::test_admin_can_delete_event PASSED                 [ 75%]
+tests/test_events.py::test_admin_can_add_seats_to_event PASSED           [ 77%]
+tests/test_events.py::test_customer_cannot_add_seats_to_event PASSED     [ 78%]
+tests/test_events.py::test_admin_cannot_add_zero_seats PASSED            [ 80%]
+tests/test_events.py::test_admin_cannot_add_negative_seats PASSED        [ 82%]
+tests/test_security.py::test_password_is_hashed PASSED                   [ 84%]
+tests/test_security.py::test_wrong_password_is_rejected PASSED           [ 85%]
+tests/test_token.py::test_create_access_token_function_exists PASSED     [ 87%]
+tests/test_token.py::test_decode_access_token_function_exists PASSED     [ 89%]
+tests/test_token.py::test_created_token_contains_user_identity PASSED    [ 91%]
+tests/test_token.py::test_expired_token_is_rejected PASSED               [ 92%]
+tests/test_token.py::test_invalid_token_is_rejected PASSED               [ 94%]
+tests/test_user_model.py::test_user_model_uses_users_table PASSED        [ 96%]
+tests/test_user_model.py::test_user_model_has_required_columns PASSED    [ 98%]
+tests/test_user_model.py::test_user_email_is_unique PASSED               [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\91743\Desktop\event-ticket-booking\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 57 passed, 1 warning in 3.94s ========================
