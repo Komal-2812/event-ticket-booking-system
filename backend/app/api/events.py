@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from decimal import Decimal
 from uuid import UUID
@@ -9,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies import get_current_admin
 from app.database.dependencies import get_db
 from app.models.event import Event
+from app.models.booking import Booking
 from app.models.user import User
 from app.schemas.event import (
     EventCreate,
@@ -192,10 +192,9 @@ def update_event(
 
     return event
 
-
 @router.delete(
-    "/{event_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
+        "/{event_id}", 
+        status_code=status.HTTP_204_NO_CONTENT,
 )
 def delete_event(
     event_id: UUID,
@@ -210,10 +209,23 @@ def delete_event(
             detail="Event not found",
         )
 
+    # Check whether this event has any booking records
+    booking_exists = (
+        db.query(Booking)
+        .filter(Booking.event_id == event_id)
+        .first()
+    )
+
+    if booking_exists:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This event cannot be deleted because booking records exist.",        )
+
     db.delete(event)
     db.commit()
 
     return None
+
 
 @router.post(
     "/{event_id}/add-seats",
@@ -235,6 +247,39 @@ def add_event_seats(
 
     event.total_seats += seat_data.seats
     event.available_seats += seat_data.seats
+
+    db.commit()
+    db.refresh(event)
+
+    return event
+
+@router.post(
+    "/{event_id}/remove-seats",
+    response_model=EventResponse,
+)
+
+def remove_event_seats(
+    event_id: UUID,
+    seat_data: AddSeatsRequest,
+    db: Session = Depends(get_db),
+    current_admin: User = Depends(get_current_admin),
+):
+    event = db.query(Event).filter(Event.id == event_id).first()
+
+    if event is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Event not found",
+        )
+
+    if seat_data.seats > event.available_seats:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Cannot remove more seats than are currently available.",
+        )
+
+    event.total_seats -= seat_data.seats
+    event.available_seats -= seat_data.seats
 
     db.commit()
     db.refresh(event)
