@@ -1,4 +1,4 @@
-export const API_URL = "http://localhost:8000";
+export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 // Convert backend errors into readable messages.
 export function getApiErrorMessage(data, fallback = "Something went wrong.") {
