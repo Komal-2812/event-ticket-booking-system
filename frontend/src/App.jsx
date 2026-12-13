@@ -9,6 +9,18 @@ import {
   addEventSeats,
   removeEventSeats,
 } from "./services/eventService";
+import {
+  isEventStarted,
+  formatDate,
+  formatTime,
+  toLocalDateTime,
+} from "./utils/dateUtils";
+
+import {
+  getEventIcon,
+  getRoleFromToken,
+} from "./utils/formatters";
+
 import { registerUser, loginUser } from "./services/authService";
 import {
   getMyBookings,
@@ -16,24 +28,7 @@ import {
   cancelBooking,
 } from "./services/bookingService";
 
-const API_URL = "http://localhost:8000";
-
 const categories = ["All", "Music", "Technology", "Business", "Sports", "Workshop"];
-
-
-function getApiErrorMessage(data) {
-  if (Array.isArray(data?.detail)) {
-    return data.detail
-      .map((item) => `${item.loc?.slice(1).join(".") || "Field"}: ${item.msg}`)
-      .join(" | ");
-  }
-
-  if (typeof data?.detail === "string") {
-    return data.detail;
-  }
-
-  return "Something went wrong. Please check the event details.";
-}
 
 function App() {
   const [activeTab, setActiveTab] = useState("events");
@@ -186,15 +181,6 @@ function resetAdminForm() {
 }
 
 function startEditingEvent(event) {
-  const toLocalDateTime = (dateValue) => {
-    const date = new Date(dateValue);
-    const timezoneOffset = date.getTimezoneOffset() * 60000;
-
-    return new Date(date.getTime() - timezoneOffset)
-      .toISOString()
-      .slice(0, 16);
-  };
-
   setAdminForm({
     event_code: event.event_code || "",
     name: event.name || "",
@@ -210,14 +196,14 @@ function startEditingEvent(event) {
   setEditingEventId(event.id);
   setAdminError("");
   setMessage("");
-}
 
-requestAnimationFrame(() => {
-  document.getElementById("admin-event-form")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
+  requestAnimationFrame(() => {
+    document.getElementById("admin-event-form")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   });
-});
+}
 
 async function handleAdminSubmit(event) {
   event.preventDefault();
@@ -279,30 +265,35 @@ async function handleDeleteEvent(event) {
 }
 
 async function handleAddSeats(event) {
-    const rawSeats = window.prompt(`How many seats would you like to add to “${event.name}”?`);
-    if (rawSeats === null) return;
-    const seats = Number(rawSeats);
-    if (!Number.isInteger(seats) || seats < 1) {
-      setAdminError("Enter a whole number of at least 1 seat.");
-      return;
-    }
-    setAdminLoading(true);
-    setAdminError("");
-    try {
-      const response = await fetch(`${API_URL}/api/events/${event.id}/add-seats`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ seats }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || "Could not add seats.");
-      setMessage(`${seats} seats added to ${event.name}.`);
-      await fetchEvents();
-    } catch (error) {
-      setAdminError(error.message);
-    } finally {
-      setAdminLoading(false);
-    }
+  const rawSeats = window.prompt(
+    `How many seats would you like to add to "${event.name}"?`
+  );
+
+  if (rawSeats === null) return;
+
+  const seats = Number(rawSeats);
+
+  if (!Number.isInteger(seats) || seats < 1) {
+    setAdminError("Enter a whole number of at least 1 seat.");
+    return;
+  }
+
+  setAdminLoading(true);
+  setAdminError("");
+
+  console.log("Token exists:", Boolean(token));
+  console.log("Token length:", token?.length);
+  
+  try {
+    await addEventSeats(event.id, seats, token);
+
+    setMessage(`${seats} seats added to ${event.name}.`);
+    await fetchEvents();
+  } catch (error) {
+    setAdminError(error.message);
+  } finally {
+    setAdminLoading(false);
+  }
 }
 
 async function handleRemoveSeats(event) {
@@ -333,22 +324,6 @@ async function handleRemoveSeats(event) {
     setAdminLoading(false);
   }
 }
-
-  function isEventStarted(dateValue) {
-    return new Date(dateValue).getTime() <= Date.now();
-  }
-
-  function getRoleFromToken(accessToken) {
-    try {
-      const payload = accessToken.split(".")[1];
-      const decoded = JSON.parse(
-        atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
-      );
-      return decoded.role || "";
-    } catch {
-      return "";
-    }
-  }
 
 async function handleRegister(event) {
   event.preventDefault();
@@ -426,33 +401,6 @@ async function handleLogin(event) {
       return matchesSearch && matchesCategory;
     });
   }, [events, search, selectedCategory]);
-
-  function formatDate(dateValue) {
-    return new Date(dateValue).toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-  }
-
-  function formatTime(dateValue) {
-    return new Date(dateValue).toLocaleTimeString("en-IN", {
-      hour: "numeric",
-      minute: "2-digit",
-    });
-  }
-
-  function getEventIcon(category) {
-    const value = category?.toLowerCase() || "";
-
-    if (value.includes("music")) return "♫";
-    if (value.includes("tech")) return "⌘";
-    if (value.includes("sport")) return "↗";
-    if (value.includes("business")) return "◈";
-    if (value.includes("workshop")) return "✳";
-
-    return "✦";
-  }
 
   const navigation = [
     { id: "events", label: "Discover" },
