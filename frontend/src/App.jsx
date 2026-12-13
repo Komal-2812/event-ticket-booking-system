@@ -163,11 +163,17 @@ function App() {
       : []),
   ];
 
-  function handleNavigate(tab) {
+function handleNavigate(tab) {
     setActiveTab(tab);
     setAuthMode("");
     setMessage("");
-  }
+
+    // Reload all events so other pages aren't affected by search filters.
+    if (tab !== "events") {
+        handleClearFilters();
+        fetchEvents();
+    }
+}
 
   function openAuth(mode) {
     setMessage("");
