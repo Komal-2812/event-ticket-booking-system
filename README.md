@@ -138,35 +138,24 @@ cd frontend
 npm run build
 ```
 
-## My AI Usage
+### My AI Usage
 
 I used AI-assisted tools during different stages of development:
 
--   **ChatGPT:** Primarily for backend development guidance, debugging,
-    understanding implementation approaches and improving existing code.
--   **Claude:** For additional coding assistance, exploring solutions
-    and reviewing development approaches.
-    
-Due to usage limitations across AI platforms, I relied more extensively
-on ChatGPT to maintain development progress and learning.
+- **ChatGPT:** Primarily for backend development guidance, debugging, understanding implementation approaches and improving existing code.
+- **Claude:** For additional coding assistance, exploring solutions and reviewing development approaches.
 
-AI tools helped me explore solutions, understand unfamiliar concepts and
-work through technical challenges. I treated their suggestions as
-assistance: my responsibility was to understand the implementation,
-review suggestions and validate the behaviour rather than blindly rely
-on generated code. This experience reinforced the importance of
-combining AI assistance with careful reasoning and ownership of
-development decisions.
+Due to usage limitations across AI platforms, I relied more extensively on ChatGPT to maintain development progress and continue learning.
 
-### AI conversation history --- limitation
+AI tools helped me explore solutions, understand unfamiliar concepts and work through technical challenges. I treated their suggestions as assistance. My responsibility was to understand the implementation, review suggestions and validate the behaviour rather than blindly rely on generated code.
 
-I was not able to include the complete AI conversation history for every
-tool and session in the `prompts/` folder. The development involved many
-conversations, and I could not collect and export all of them before
-submission. I want to be transparent that this means my submission does
-not fully meet the assessment's AI chat-history requirement. I have not
-presented summaries or selected prompts as if they were complete
-conversation histories.
+This experience reinforced the importance of combining AI assistance with careful reasoning and ownership of development decisions.
+
+### AI Conversation History
+
+I was unable to collect and export the complete AI conversation history for every tool and session before the original submission deadline. I want to be transparent that this means my original submission did not fully meet the assessment's AI chat-history requirement.
+
+I have subsequently updated the `prompts/` folder with the AI conversation share links that I could retrieve. These links do not necessarily represent every conversation or the complete history of all sessions.
 
 ## Possible next improvements
 
