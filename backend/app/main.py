@@ -15,7 +15,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
     "http://localhost:5173",
-    "https://event-ticket-booking-system-ten-hazel.vercel.app",  # no slash at the end 
+    "https://event-ticket-booking-system-ten-hazel.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
